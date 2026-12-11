@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>愛迪樂 跨界共創 Pitch</title>
-<meta name="claude:search" content="A web slide deck pitching an occupational therapy and rehabilitation clinic to cross-industry partners. Viewers step through slides with arrow keys and try short body tests: a one-leg stand timer, a finger-angle check, a hearing rub test, a fingerprint vision check and two-hand brain coordination drills. Styled like a creative studio site with glossy floating 3D spheres, huge black type and the clinic logo colours (coral, yellow, teal).">
+<meta name="claude:search" content="A web slide deck pitching an occupational therapy and rehabilitation clinic to cross-industry partners. Viewers step through slides with arrow keys, try short body tests, and see the matching care services after each one: a one-leg stand timer, a finger-angle check, a hearing rub test, a fingerprint vision check and two-hand brain coordination drills. Styled like a creative studio site with glossy floating 3D everyday objects, huge black type and the clinic logo colours (coral, yellow, teal).">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident creative-studio pitch, warm but exact; one idea per slide, the body is the demo.
    IDEA: a studio showreel (lusion.co): glossy objects floating in light, huge tight type, pill controls.
-   PICTURE: 3D cluster of glossy blue/white/black orbs that move away from the pointer; each test slide's live widget is its picture.
+   PICTURE: 3D cluster of glossy everyday objects (pill, basketball, teddy, T-shirt, toothbrush, mug, glasses, dumbbell) in logo colours that move away from the pointer; each test slide's live widget is its picture.
    COLOUR and TYPE: logo palette: coral #ec6d56 (長照), yellow #f9c059 (復健), teal #24b7bc (預防延緩), charcoal #2a2828 ink and night; warm paper #f6f4f0.
    LAYOUT: full-screen horizontal deck, fixed top bar and bottom progress, big rounded cards that fill the frame. */
 :root{--bg:#f6f4f0;--ink:#2a2828;--mut:#6b6868;--co:#ec6d56;--ye:#f9c059;--te:#24b7bc;--coI:#c94a33;--yeI:#a86e00;--teI:#0f8589;--acc:var(--co);--accI:var(--coI);--acc2:#ff9b87;--card:#fff;--line:#e6e2dc;--night:#232121;
@@ -94,7 +94,7 @@ p{margin:0}
 /* agenda */
 .ag{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ag .card{cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-.ag .card{border-top:10px solid var(--acc)}.ag .card[data-go="14"]{border-image:linear-gradient(90deg,var(--co) 33%,var(--ye) 33% 66%,var(--te) 66%) 1;border-top-width:10px;border-style:solid none none none}
+.ag .card{border-top:10px solid var(--acc)}.ag .card[data-go="sDance"]{border-image:linear-gradient(90deg,var(--co) 33%,var(--ye) 33% 66%,var(--te) 66%) 1;border-top-width:10px;border-style:solid none none none}
 .ag .card:hover{transform:translateY(-6px)}
 .ag .t{font:900 clamp(30px,3vw,48px)/1.05 var(--f);letter-spacing:-.03em}
 /* timer */
@@ -168,6 +168,15 @@ input[type=range]{accent-color:var(--acc);width:160px}
 .qr svg{display:block;width:100%;height:auto}
 .end{display:flex;gap:clamp(16px,3vw,40px);align-items:flex-end;flex-wrap:wrap}
 .end .q{display:flex;flex-direction:column;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.svcmap .card .ph{font:800 clamp(20px,1.7vw,28px) var(--f);color:var(--accI);font-variant-numeric:tabular-nums}
+.svcmap .card.hl{background:var(--co);color:#fff}.svcmap .card.hl p{color:#fff3ef}.svcmap .card.hl .ph{color:#fff}.svcmap .card.hl .tag{background:#fff;color:var(--coI)}
+.strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:clamp(16px,1.3vw,20px)}
+.strip b{background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px}.strip span{background:#fff;border-radius:999px;padding:8px 18px;font-weight:600}
+.strip.dk b{background:var(--ink)}.strip.dk span{background:#ffffffcc}
+.sub{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+.mega{white-space:nowrap;font:900 clamp(72px,9.5vw,160px)/.9 var(--f);letter-spacing:-.05em;color:var(--co)}.mega small{font-size:.2em;letter-spacing:0;margin-left:8px;color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tiers div{background:#ffffff10;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column}.tiers b{font:800 clamp(26px,2.4vw,40px)/1.1 var(--f)}.tiers span{font-size:14px;color:#b9b3ae}
+.dark .card .steps li{font-size:clamp(17px,1.4vw,22px)}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:40;background:#232121ee;color:#fff;display:none;padding:90px clamp(18px,4vw,64px) 40px;overflow:auto}
 .ov.on{display:block}
@@ -183,7 +192,7 @@ input[type=range]{accent-color:var(--acc);width:160px}
 .fade.in>*:nth-child(2){transition-delay:.08s}.fade.in>*:nth-child(3){transition-delay:.16s}.fade.in>*:nth-child(4){transition-delay:.24s}.fade.in>*:nth-child(5){transition-delay:.32s}
 @media (prefers-reduced-motion:reduce){.fade>*{opacity:1;transform:none;transition:none}.fp svg,.ear .w{animation:none}.deck{scroll-behavior:auto}}
 @media (max-width:900px){
- .c3,.c4,.ag,.split,.lan,.six,.quiz,.c2,.stage,.pilot{grid-template-columns:minmax(0,1fr)}
+ .sub,.c3,.c4,.ag,.split,.lan,.six,.quiz,.c2,.stage,.pilot{grid-template-columns:minmax(0,1fr)}
  .s{padding:80px 16px 76px}.pills .pill.lt{display:none}
  .cover .who{text-align:left}
  #cur{display:none}
@@ -229,17 +238,17 @@ input[type=range]{accent-color:var(--acc);width:160px}
 <!-- 3 agenda -->
 <section class="s" data-t="四個體驗" data-n="預告流程：<b>四個 30 秒</b>，每一個體驗對應一個服務。請大家準備好站起來、伸手。點卡片可以直接跳過去。">
  <div class="k">接下來 6 分鐘</div>
- <h2>四個 30 秒，<br>用身體讀懂健康</h2>
+ <h2>四個 30 秒體驗，<br>對應四個服務</h2>
  <div class="grow ag">
-  <div class="card" data-go="4" style="--acc:var(--co);--accI:var(--coI)"><span class="tag">長照</span><div class="t">雙手抱胸<br>單腳站</div><p>平衡，預告失能風險</p></div>
-  <div class="card" data-go="6" style="--acc:var(--ye);--accI:var(--yeI)"><span class="tag">復健</span><div class="t">小指<br>扳 90°</div><p>關節鬆不鬆，受傷風險</p></div>
-  <div class="card" data-go="9" style="--acc:var(--te);--accI:var(--teI)"><span class="tag">預防延緩</span><div class="t">搓手聽<br>看指紋</div><p>ICOPE 六力：聽力、視力</p></div>
-  <div class="card" data-go="14"><span class="tag" style="background:var(--night);color:#fff">體智能</span><div class="t">兩手<br>不一樣</div><p>雙重任務，大腦加班</p></div>
+  <div class="card" data-go="sLeg" style="--acc:var(--co);--accI:var(--coI)"><span class="tag">長照</span><div class="t">雙手抱胸<br>單腳站</div><p>平衡，預告失能風險 → 日照、居服、居家復能</p></div>
+  <div class="card" data-go="sPinky" style="--acc:var(--ye);--accI:var(--yeI)"><span class="tag">復健</span><div class="t">小指<br>扳 90°</div><p>關節鬆不鬆 → 愛迪樂治療所</p></div>
+  <div class="card" data-go="sIcope" style="--acc:var(--te);--accI:var(--teI)"><span class="tag">預防延緩</span><div class="t">搓手聽<br>看指紋</div><p>ICOPE 六力 → 社區預防延緩</p></div>
+  <div class="card" data-go="sDance"><span class="tag" style="background:var(--night);color:#fff">體智能</span><div class="t">兩手<br>不一樣</div><p>雙重任務 → 體智能課程</p></div>
  </div>
 </section>
 
 <!-- 4 one-leg -->
-<section class="s" data-c="c" data-t="體驗：單腳站" data-n="請大家起立。<b>雙手抱胸、抬起一腳、眼睛看前方</b>，按開始計時 10 秒。手放開、腳落地、扶東西就算結束。旁邊有桌子當安全支撐。">
+<section class="s" id="sLeg" data-c="c" data-t="體驗：單腳站" data-n="請大家起立。<b>雙手抱胸、抬起一腳、眼睛看前方</b>，按開始計時 10 秒。手放開、腳落地、扶東西就算結束。旁邊有桌子當安全支撐。">
  <div class="k">體驗 1 ・ 長照</div>
  <div class="grow split">
   <div class="card">
@@ -270,8 +279,33 @@ input[type=range]{accent-color:var(--acc);width:160px}
  <p class="src">Araújo CG et al. Br J Sports Med 2022;56:975–980. ・ Tay L et al. J Frailty Aging 2023 (Singapore, intrinsic capacity and frailty).</p>
 </section>
 
+<!-- promo LTC map -->
+<section class="s" data-c="c" data-t="愛迪樂長照在哪裡" data-n="體驗完接服務：<b>愛迪樂長照就在新北林口、五股</b>。兩個日照中心早上 7:30 到下午 5:30、有專車接送；居家服務照服員到府；治療師到府做居家復能。家裡長輩站不穩，這些都可以用。">
+ <div class="k">愛迪樂長照 ・ 一站式長照服務</div>
+ <h2>站不穩之後，<br>愛迪樂接得住</h2>
+ <div class="grow c4 svcmap">
+  <div class="card"><span class="tag">日間照顧</span><div><h3>東湖國小社區長照機構</h3><p>新北林口・四維路 201 號 3 樓<br>白天到中心上課、活動，晚上回家</p></div><div class="ph">02-2601-3638</div></div>
+  <div class="card"><span class="tag">日間照顧</span><div><h3>成州社區長照機構</h3><p>新北五股・新城五路 55 號 4 樓<br>5 樓另有障礙者日照中心（02-2292-0626）</p></div><div class="ph">02-2292-0050</div></div>
+  <div class="card"><span class="tag">居家服務</span><div><h3>愛迪樂居家長照機構</h3><p>新北林口<br>照顧服務員到府協助洗澡、備餐、陪同外出</p></div><div class="ph">照服員到府</div></div>
+  <div class="card hl"><span class="tag">居家復能</span><div><h3>愛迪樂居家職能治療所</h3><p>2018 年成立，全台第一家居家職能治療所<br>治療師到府，練回自己做得到</p></div><div class="ph">治療師到府</div></div>
+ </div>
+ <div class="strip"><b>日照 07:30–17:30</b><span>長照專車接送</span><span>多元課程・開放環境</span><span>社區：新北有 FU 長照站</span></div>
+ <p class="src">資料：adlers.tw 聯絡我們、愛迪樂長照粉專。</p>
+</section>
+
+<!-- promo LTC subsidy -->
+<section class="s dark" data-c="c" data-t="長照補助" data-n="很多人不知道：<b>長照是政府補助的</b>。打 1966 申請評估，通過後一般戶自付 16%。治療師到府的居家復能，一次 1,500 元，一般戶只要付 240 元；中低收 75 元，低收入戶免費。">
+ <div class="k">長照 2.0 ・ 政府補助</div>
+ <div class="grow sub">
+  <div class="card bigc"><p style="color:var(--acc2);font-weight:800">治療師到府居家復能（一般戶）</p><div class="mega">240<small>元／次</small></div><div class="tiers"><div><b>1,500</b><span>每次服務價格</span></div><div><b>75</b><span>中低收入戶</span></div><div><b>0</b><span>低收入戶</span></div></div></div>
+  <div class="card"><h3>怎麼申請</h3><ol class="steps"><li><span>1</span>撥 1966 長照專線</li><li><span>2</span>照管專員到府評估等級</li><li><span>3</span>個管安排服務，指定愛迪樂</li></ol></div>
+  <div class="card"><h3>補助什麼</h3><p>居家服務、日間照顧、專業服務（復能）、交通接送、輔具與居家無障礙、喘息服務</p><p><b style="color:#fff">每月額度 10,020–36,180 元</b><br>依長照等級 2–8 級；自付一般戶 16%、中低收 5%、低收 0%</p></div>
+ </div>
+ <p class="src">衛生福利部長照專區（1966）長照 2.0 給付及支付基準：專業服務 CA07 一組 3 次 4,500 元。</p>
+</section>
+
 <!-- 6 pinky -->
-<section class="s" data-c="y" data-t="體驗：小指 90°" data-n="請大家把手掌平放桌面，用另一手<b>把小指往上扳</b>。超過 90 度，就是關節活動度偏大（Beighton 量表的一項）。不是病，但運動時韌帶較容易受傷，更需要肌力保護。">
+<section class="s" id="sPinky" data-c="y" data-t="體驗：小指 90°" data-n="請大家把手掌平放桌面，用另一手<b>把小指往上扳</b>。超過 90 度，就是關節活動度偏大（Beighton 量表的一項）。不是病，但運動時韌帶較容易受傷，更需要肌力保護。">
  <div class="k">體驗 2 ・ 復健</div>
  <div class="grow split">
   <div class="card">
@@ -299,18 +333,19 @@ input[type=range]{accent-color:var(--acc);width:160px}
 </section>
 
 <!-- 8 rehab services -->
-<section class="s blue" data-c="y" data-t="復健能做什麼" data-n="接回服務：我們不是只按摩，是<b>找出風險、教會身體怎麼動</b>。關節過鬆的人做肌力；久坐族做活動處方。企業夥伴可以直接用在員工身上。">
- <div class="k">復健，不是等受傷才來</div>
- <h2>先找出風險，<br>再教身體怎麼動</h2>
+<section class="s blue" data-c="y" data-t="愛迪樂治療所" data-n="接回服務：<b>愛迪樂治療所，在痛之前就來</b>。有物理治療的肌骨疼痛與運動團隊、神經再塑團隊，一對一評估、客製化計畫。企業可以把剛剛的小指、單腳站做成員工篩檢，再接活動處方。">
+ <div class="k">愛迪樂治療所 ・ 復健</div>
+ <h2>痛之前就來，<br>不只等受傷才治療</h2>
  <div class="grow c3">
-  <div class="card"><span class="tag">評估</span><div class="glyph">篩</div><h3>關節、肌力、動作模式</h3><p>小測驗就能篩出高風險族群</p></div>
-  <div class="card"><span class="tag">處方</span><div class="glyph">動</div><h3>活動處方，不只姿勢矯正</h3><p>把動起來放進上班與生活的縫隙</p></div>
-  <div class="card"><span class="tag">陪跑</span><div class="glyph">陪</div><h3>自主訓練與追蹤</h3><p>學會方法，回家自己做得到</p></div>
+  <div class="card"><span class="tag">一對一治療</span><div class="glyph">治</div><h3>肌骨疼痛與運動治療</h3><p>物理、職能治療師系統評估，找出痛點與動作模式，客製治療計畫</p></div>
+  <div class="card"><span class="tag">神經再塑</span><div class="glyph">練</div><h3>中風、神經損傷復健</h3><p>愛迪樂神經再塑團隊，把練習放回日常生活功能</p></div>
+  <div class="card"><span class="tag">企業 ・ 社區</span><div class="glyph">篩</div><h3>員工肌骨篩檢＋活動處方</h3><p>10 分鐘篩出高風險，再教上班也做得到的活動</p></div>
  </div>
+ <div class="strip dk"><b>預約治療</b><span>LINE：愛迪樂治療所</span><span>IG @ptbyadl</span><span>居家到宅個別指導</span></div>
 </section>
 
 <!-- 9 ICOPE -->
-<section class="s" data-c="t" data-t="ICOPE 六力" data-n="預防延緩用的是 WHO 的 <b>ICOPE 長者功能評估</b>：認知、行動、營養、視力、聽力、憂鬱，量六力。今天體驗其中兩個：聽力和視力。">
+<section class="s" id="sIcope" data-c="t" data-t="ICOPE 六力" data-n="預防延緩用的是 WHO 的 <b>ICOPE 長者功能評估</b>：認知、行動、營養、視力、聽力、憂鬱，量六力。今天體驗其中兩個：聽力和視力。">
  <div class="k">體驗 3 ・ 社區預防延緩</div>
  <h2>ICOPE 量六力：<br>今天體驗聽力與視力</h2>
  <div class="grow six">
@@ -386,8 +421,20 @@ input[type=range]{accent-color:var(--acc);width:160px}
  </div>
 </section>
 
+<!-- promo prevention -->
+<section class="s" data-c="t" data-t="社區預防延緩" data-n="接服務：<b>六力我們每週都在社區量</b>。愛迪樂受新北市衛生局委託辦理有 FU 長照站，每年上千場認知促進、體能活化課程。健檢後發現聽力、視力、LDL 問題，我們幫忙轉介、追蹤。企業、社區都可以邀請。">
+ <div class="k">愛迪樂健康促進團隊 ・ 預防延緩</div>
+ <h2>六力，我們每週<br>都在社區量</h2>
+ <div class="grow c3">
+  <div class="card"><div class="big" style="color:var(--teI)">上千場</div><div><h3>每年社區課程</h3><p>認知促進、體能活化、健康衛教，走進據點、社區與機構</p></div></div>
+  <div class="card"><div class="big" style="color:var(--teI)">有 FU</div><div><h3>新北有 FU 長照站</h3><p>新北市政府衛生局委託辦理，長輩就近參加預防延緩課程</p></div></div>
+  <div class="card"><div class="big" style="color:var(--teI)">六力</div><div><h3>ICOPE 評估＋轉介</h3><p>聽力、視力、營養、認知、行動、憂鬱，發現異常就幫忙轉介、追蹤</p></div></div>
+ </div>
+ <div class="strip"><b>企業・社區邀約</b><span>健康講座</span><span>據點課程</span><span>培訓課程</span><span>LINE：愛迪樂團隊</span></div>
+</section>
+
 <!-- 14 dance -->
-<section class="s blue" data-c="c" data-t="跳舞最好" data-n="體智能的結論先講：<b>跳舞是被研究支持最強的休閒活動之一</b>。紐約 75 歲以上長者追蹤 5 年，常跳舞者失智風險低很多。因為跳舞同時用到記憶、節奏、協調、社交。">
+<section class="s blue" id="sDance" data-c="c" data-t="跳舞最好" data-n="體智能的結論先講：<b>跳舞是被研究支持最強的休閒活動之一</b>。紐約 75 歲以上長者追蹤 5 年，常跳舞者失智風險低很多。因為跳舞同時用到記憶、節奏、協調、社交。">
  <div class="k">體驗 4 ・ 體智能</div>
  <h2>最好的大腦運動，<br>是跳舞</h2>
  <div class="grow c4">
@@ -400,7 +447,7 @@ input[type=range]{accent-color:var(--acc);width:160px}
 </section>
 
 <!-- 15 drills -->
-<section class="s dark" data-t="體驗：兩手不一樣" data-n="帶三個動作，每個先慢後快，聽到<b>「換」</b>就交換。①右手讚左手一 ②右手直線左手橫線 ③右手往前畫圓、左手往後畫圓。做錯會笑，這就是大腦在做雙重任務。連到生活：邊走路邊講話、過馬路看號誌，都靠這個能力。">
+<section class="s dark" id="sDrill" data-t="體驗：兩手不一樣" data-n="帶三個動作，每個先慢後快，聽到<b>「換」</b>就交換。①右手讚左手一 ②右手直線左手橫線 ③右手往前畫圓、左手往後畫圓。做錯會笑，這就是大腦在做雙重任務。連到生活：邊走路邊講話、過馬路看號誌，都靠這個能力。">
  <div class="k">體驗 4 ・ 雙重任務</div>
  <div class="tabs" id="tabs">
   <button class="tab on" data-d="0">讚 + 一</button>
@@ -417,6 +464,18 @@ input[type=range]{accent-color:var(--acc);width:160px}
   <button class="btn gh" id="dSw" style="color:#fff">手動 換</button>
   <label>速度 <input type="range" id="spd" min="1" max="5" value="2"></label>
   <span class="src" style="color:#9fa1ad">生活中的雙重任務：邊走邊講話、煮菜接電話、過馬路看號誌</span>
+ </div>
+</section>
+
+<!-- promo brain fitness -->
+<section class="s blue" data-c="c" data-t="體智能課程" data-n="接服務：<b>剛剛的雙手動作，就是我們體智能課的一小段</b>。我們有日照與據點的樂齡體智能、企業的健腦課、照服員和老師的師資培訓，還有免費的教案網站讓大家回家也能用。">
+ <div class="k">體智能 ・ 愛迪樂課程</div>
+ <h2>剛剛那三個動作，<br>是我們課程的一小段</h2>
+ <div class="grow c4">
+  <div class="card" style="border-top:10px solid var(--co)"><div class="glyph" style="color:var(--coI)">樂齡</div><div><h3>日照、據點體智能課</h3><p>律動、雙重任務、團體遊戲，每週帶</p></div></div>
+  <div class="card" style="border-top:10px solid var(--ye)"><div class="glyph" style="color:var(--yeI)">企業</div><div><h3>員工健腦活力課</h3><p>午休 30 分鐘，動身體也動大腦</p></div></div>
+  <div class="card" style="border-top:10px solid var(--te)"><div class="glyph" style="color:var(--teI)">培訓</div><div><h3>照服員、老師師資培訓</h3><p>學會帶領技巧，回單位就能用</p></div></div>
+  <div class="card" style="border-top:10px solid var(--ink)"><div class="glyph" style="color:var(--ink)">免費</div><div><h3>線上教案資源</h3><p>音樂律動影片 378 支、雙手大腦紙本生成器</p></div></div>
  </div>
 </section>
 
@@ -452,7 +511,7 @@ input[type=range]{accent-color:var(--acc);width:160px}
 <footer class="bot">
  <button class="nav" id="prev" aria-label="上一頁">←</button>
  <div class="bar"><i id="barI"></i></div>
- <span class="cnt" id="cnt">1 / 17</span>
+ <span class="cnt" id="cnt"></span>
  <button class="nav" id="next" aria-label="下一頁">→</button>
  <button class="nav" id="noteBtn" aria-label="講稿" title="講稿 (N)">N</button>
 </footer>
@@ -487,7 +546,7 @@ const ov=document.getElementById('ov'),ovG=document.getElementById('ovG');
 ovG.innerHTML=S.map((s,i)=>'<button data-i="'+i+'"><span>'+(i+1)+'</span>'+s.dataset.t+'</button>').join('');
 ovG.onclick=e=>{const b=e.target.closest('button');if(!b)return;ov.classList.remove('on');go(+b.dataset.i)};
 document.getElementById('menuBtn').onclick=()=>ov.classList.toggle('on');
-document.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>go(+c.dataset.go-1));
+document.querySelectorAll('[data-go]').forEach(c=>c.onclick=()=>go(S.indexOf(document.getElementById(c.dataset.go))));
 const m=/^#s(\d+)$/.exec(location.hash);
 requestAnimationFrame(()=>{if(m){deck.style.scrollBehavior='auto';S[Math.min(N,+m[1])-1].scrollIntoView({inline:'start'});deck.style.scrollBehavior=''}setCur(m?Math.min(N,+m[1])-1:0)});
 /* cursor */
@@ -556,7 +615,7 @@ const draw=(c,mode,t)=>{const[g,w,h]=fit(c);g.clearRect(0,0,w,h);const R=Math.mi
  const fwd=mode==='往前畫圓',a=(fwd?1:-1)*t*2.6-Math.PI/2;g.strokeStyle='#ffffff22';g.lineWidth=14;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
  g.strokeStyle=c===cL?'#24b7bc':'#ec6d56';g.beginPath();g.arc(cx,cy,R,a-(fwd?1.4:-1.4),a,!fwd);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(cx+R*Math.cos(a),cy+R*Math.sin(a),16,0,7);g.fill();
  g.fillStyle='#b5afa9';g.font='700 15px Inter Tight, Noto Sans TC';g.textAlign='center';g.fillText(fwd?'往前':'往後',cx,cy+6)};
-const loop=now=>{const t=(now-t0)/1000;if(cur===14){draw(cL,dL.textContent,t);draw(cR,dR.textContent,t)}if(cur===5)drawPk();requestAnimationFrame(loop)};
+const loop=now=>{const t=(now-t0)/1000;if(S[cur].id==='sDrill'){draw(cL,dL.textContent,t);draw(cR,dR.textContent,t)}if(S[cur].id==='sPinky')drawPk();requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
 }
 </script>
@@ -571,10 +630,25 @@ const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,18);
 const L1=new THREE.DirectionalLight(0xffffff,2.2);L1.position.set(5,8,6);sc.add(L1);sc.add(new THREE.AmbientLight(0xfff1e6,.4));
 const pm2=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.2,clearcoat:1,clearcoatRoughness:.08},o));
 const mats=[pm2(0xec6d56),pm2(0xf9c059),pm2(0x24b7bc),pm2(0xf6f4f0,{roughness:.3}),pm2(0x3a3636,{metalness:.2})];
-const sg=new THREE.SphereGeometry(1,48,48),cg=new THREE.CapsuleGeometry(.55,1.3,12,32);
+const [CO,YE,TE,CR,CH]=mats;const G=THREE;
+const M=(geo,mat,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const m=new G.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);return m};
+const grp=(...a)=>{const g=new G.Group();a.forEach(o=>g.add(o));return g};
+const OBJ={
+ pill:(a,b)=>grp(M(new G.CylinderGeometry(.42,.42,.62,40),a,0,.31),M(new G.SphereGeometry(.42,40,20,0,Math.PI*2,0,Math.PI/2),a,0,.62),M(new G.CylinderGeometry(.42,.42,.62,40),b,0,-.31),M(new G.SphereGeometry(.42,40,20,0,Math.PI*2,Math.PI/2,Math.PI/2),b,0,-.62)),
+ ball:()=>{const t=new G.TorusGeometry(.81,.028,10,80);return grp(M(new G.SphereGeometry(.8,48,48),pm2(0xe8743c,{roughness:.55,clearcoat:.3})),M(t,CH),M(t,CH,0,0,0,Math.PI/2),M(t,CH,0,0,0,0,Math.PI/2),M(new G.TorusGeometry(.56,.028,10,80),CH,0,0,0,Math.PI/2,0,0).translateZ(.57))},
+ bear:()=>{const s=r=>new G.SphereGeometry(r,36,36);const f=pm2(0xd9a066,{roughness:.7,clearcoat:.1});return grp(M(s(.48),f,0,.42),M(s(.17),f,-.36,.78),M(s(.17),f,.36,.78),M(s(.18),CR,0,.33,.4),M(s(.06),CH,0,.38,.57),M(s(.05),CH,-.16,.52,.41),M(s(.05),CH,.16,.52,.41),M(s(.55),f,0,-.38),M(s(.2),f,-.52,-.2),M(s(.2),f,.52,-.2),M(s(.22),f,-.25,-.86),M(s(.22),f,.25,-.86),M(s(.28),CR,0,-.38,.36))},
+ shirt:(a)=>{const p=new G.Shape();p.moveTo(-.28,.72);p.quadraticCurveTo(0,.52,.28,.72);p.lineTo(.62,.6);p.lineTo(.95,.18);p.lineTo(.68,-.02);p.lineTo(.5,.2);p.lineTo(.5,-.8);p.lineTo(-.5,-.8);p.lineTo(-.5,.2);p.lineTo(-.68,-.02);p.lineTo(-.95,.18);p.lineTo(-.62,.6);p.closePath();
+  const g=new G.ExtrudeGeometry(p,{depth:.16,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:6,curveSegments:16});g.center();return grp(M(g,a))},
+ brush:(a)=>{const g=grp(M(new G.CapsuleGeometry(.09,1.5,8,20),a,0,-.25),M(new G.BoxGeometry(.2,.42,.1),a,0,.68));for(let i=0;i<4;i++)for(let j=0;j<2;j++)g.add(M(new G.CylinderGeometry(.035,.035,.18,10),i%2?CR:TE,-.05+j*.1,.52+i*.1,.13,Math.PI/2));return g},
+ mug:(a)=>grp(M(new G.CylinderGeometry(.45,.4,.85,48),a),M(new G.TorusGeometry(.24,.07,16,40,Math.PI*1.2),a,.45,0,0,0,0,-Math.PI*.6),M(new G.CylinderGeometry(.38,.38,.02,40),CH,0,.4)),
+ glasses:()=>{const t=new G.TorusGeometry(.3,.05,16,48);return grp(M(t,CH,-.38),M(t,CH,.38),M(new G.CylinderGeometry(.035,.035,.2,10),CH,0,.06,0,0,0,Math.PI/2),M(new G.CircleGeometry(.29,40),pm2(0x9fe0e2,{transmission:.9,thickness:.2,roughness:.05}),-.38),M(new G.CircleGeometry(.29,40),pm2(0x9fe0e2,{transmission:.9,thickness:.2,roughness:.05}),.38))},
+ dumbbell:(a)=>grp(M(new G.CylinderGeometry(.07,.07,1.3,16),CH,0,0,0,0,0,Math.PI/2),M(new G.CylinderGeometry(.3,.3,.26,32),a,-.56,0,0,0,0,Math.PI/2),M(new G.CylinderGeometry(.3,.3,.26,32),a,.56,0,0,0,0,Math.PI/2))
+};
+const LIST=[['ball',[],1],['pill',[CO,CR],.95],['bear',[],1.15],['shirt',[TE],1.05],['brush',[YE],1.05],['mug',[CR],.75],['glasses',[],.8],['dumbbell',[CO],.85],['pill',[TE,YE],.95],['shirt',[YE],1.05],['brush',[CO],1.05],['mug',[TE],.75],['ball',[],1],['pill',[YE,CR],.95],['dumbbell',[TE],.85],['bear',[],1.15],['shirt',[CO],1.05],['glasses',[],.8]];
 const B=[];const rnd=(a,b)=>a+Math.random()*(b-a);
-for(let i=0;i<26;i++){const cap=i%5===0;const m=new THREE.Mesh(cap?cg:sg,mats[i%9===0?3:i%11===0?4:i%3]);const s=cap?rnd(.7,1.1):rnd(.45,1.25);m.scale.setScalar(s);if(!cap&&i%2===0)m.scale.set(s*.62,s*1.35,s*.62);
- m.position.set(rnd(-6,6),rnd(-3.5,3.5),rnd(-3,2));m.rotation.set(rnd(0,6),rnd(0,6),0);sc.add(m);B.push({m,v:new THREE.Vector3(),r:s*(cap?1.1:1),home:new THREE.Vector3(rnd(2,7),rnd(-1,3.5),rnd(-3,1.5)),sp:rnd(.2,.6)})}
+LIST.forEach(([k,args,r],i)=>{const m=OBJ[k](...args);const s=rnd(.85,1.15);m.scale.setScalar(s);
+ m.position.set(rnd(-6,6),rnd(-3.5,3.5),rnd(-3,2));m.rotation.set(rnd(-.6,.6),rnd(0,6),rnd(-.6,.6));sc.add(m);
+ B.push({m,v:new THREE.Vector3(),r:r*s*.85,home:new THREE.Vector3(rnd(1.5,7.5),rnd(-2,4),rnd(-3,1.5)),sp:rnd(.2,.6),w:new G.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(.004)})});
 const mouse=new THREE.Vector3(99,99,0),ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),nd=new THREE.Vector2();
 addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(nd,cam);ray.ray.intersectPlane(pl,mouse)});
 const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const nar=w<900;B.forEach(b=>{if(nar)b.home.x=Math.abs(b.home.x)*0.4-1;})};
@@ -584,7 +658,7 @@ const tick=t=>{requestAnimationFrame(tick);const r=cv.getBoundingClientRect();if
  for(const b of B){const p=b.m.position,h=b.home.clone();h.y+=Math.sin(t*b.sp+b.r*5)*.4;b.v.addScaledVector(h.sub(p),.006);
   const d=p.clone().sub(mouse);const dl=d.length();if(dl<2.6){b.v.addScaledVector(d.normalize(),.06*(2.6-dl))}
   for(const o of B){if(o===b)continue;const q=p.clone().sub(o.m.position),l=q.length(),mn=b.r+o.r;if(l<mn&&l>0)b.v.addScaledVector(q.normalize(),(mn-l)*.05)}
-  b.v.multiplyScalar(.9);if(!red)p.add(b.v);b.m.rotation.y+=.003;b.m.rotation.x+=.002}
+  b.v.multiplyScalar(.9);if(!red)p.add(b.v);b.m.rotation.x+=b.w.x;b.m.rotation.y+=b.w.y+.002;b.m.rotation.z+=b.w.z}
  R.render(sc,cam)};
 requestAnimationFrame(tick);document.body.classList.add('gl-ok');
 </script>
