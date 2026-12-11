@@ -251,8 +251,8 @@ h3{font-size:clamp(24px,2.3vw,36px)}
 .grow>.card,.grow>.opt{container-type:size;min-height:0}
 .ear .big{font-size:clamp(80px,9vw,150px)}.ear p:not(.src){font-size:clamp(20px,1.9vw,30px);color:var(--ink)}
 .card p.src,.card .src{font-size:clamp(12px,.95vw,15px)!important;line-height:1.4;opacity:.85}
-.pic{flex:0 0 40%;min-height:0;border-radius:18px;background:#efe9e2 center/cover no-repeat;margin:calc(clamp(18px,2.2vw,34px)*-.45) calc(clamp(18px,2.2vw,34px)*-.45) 0}
-.svcmap .pic{flex-basis:28%}
+.pic{flex:0 0 auto;width:min(100%,46cqh);aspect-ratio:1;align-self:center;border-radius:18px;background:#efe9e2 center/contain no-repeat;margin:0 auto 2px}
+.svcmap .pic{width:min(100%,34cqh)}
 .svcmap .card.hl .pic{box-shadow:0 0 0 3px #fff6}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:40;background:#232121ee;color:#fff;display:none;padding:90px clamp(18px,4vw,64px) 40px;overflow:auto}
@@ -273,6 +273,11 @@ h3{font-size:clamp(24px,2.3vw,36px)}
  .s{padding:80px 16px 76px}.pills .pill.lt{display:none}
  .cover .who{text-align:left}
  #cur{display:none}
+ .grow{flex:none}
+ .grow>.card,.grow>.opt{container-type:normal}
+ .card:has(>.pic){display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:14px;align-content:start;align-items:start}
+ .card:has(>.pic)>*{grid-column:2}
+ .card>.pic{grid-column:1;grid-row:1/span 5;width:100%;margin:0}
 }
 @media (hover:none){#cur{display:none}}
 </style>
@@ -681,7 +686,7 @@ const fitCard=c=>{const els=[...c.querySelectorAll(FIT_SEL)].filter(e=>(!e.close
  let lo=.6,hi=1.75;set(1);if(ok())lo=1;else hi=1;
  for(let n=0;n<9;n++){const m=(lo+hi)/2;set(m);if(ok())lo=m;else hi=m}
  set(lo*.97)};
-const fitAll=()=>document.querySelectorAll('.grow>.card:not(.ear):not(.fp),.grow>.opt').forEach(fitCard);
+const fitAll=()=>matchMedia('(max-width:900px)').matches?document.querySelectorAll('.grow [style*=font-size]').forEach(e=>e.style.fontSize=''):document.querySelectorAll('.grow>.card:not(.ear):not(.fp),.grow>.opt').forEach(fitCard);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(fitAll);addEventListener('load',()=>{fitAll();setTimeout(fitAll,700)});
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,150)});
 /* drills */
