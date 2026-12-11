@@ -646,12 +646,12 @@ const OBJ={
 };
 const LIST=[['ball',[],1],['pill',[CO,CR],.95],['bear',[],1.15],['shirt',[TE],1.05],['brush',[YE],1.05],['mug',[CR],.75],['glasses',[],.8],['dumbbell',[CO],.85],['pill',[TE,YE],.95],['shirt',[YE],1.05],['brush',[CO],1.05],['mug',[TE],.75],['ball',[],1],['pill',[YE,CR],.95],['dumbbell',[TE],.85],['bear',[],1.15],['shirt',[CO],1.05],['glasses',[],.8]];
 const B=[];const rnd=(a,b)=>a+Math.random()*(b-a);
-LIST.forEach(([k,args,r],i)=>{const m=OBJ[k](...args);const s=rnd(.85,1.15);m.scale.setScalar(s);
+LIST.forEach(([k,args,r],i)=>{const m=OBJ[k](...args);const s=rnd(1.05,1.4);m.scale.setScalar(s);
  m.position.set(rnd(-6,6),rnd(-3.5,3.5),rnd(-3,2));m.rotation.set(rnd(-.6,.6),rnd(0,6),rnd(-.6,.6));sc.add(m);
- B.push({m,v:new THREE.Vector3(),r:r*s*.85,home:new THREE.Vector3(rnd(1.5,7.5),rnd(-2,4),rnd(-3,1.5)),sp:rnd(.2,.6),w:new G.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(.004)})});
+ const hx=rnd(2,8);B.push({m,v:new THREE.Vector3(),r:r*s*.85,home:new THREE.Vector3(hx,rnd(-2.2,4),rnd(-3,1.5)),sp:rnd(.2,.6),hx,w:new G.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(.004)})});
 const mouse=new THREE.Vector3(99,99,0),ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),nd=new THREE.Vector2();
 addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(nd,cam);ray.ray.intersectPlane(pl,mouse)});
-const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const nar=w<900;B.forEach(b=>{if(nar)b.home.x=Math.abs(b.home.x)*0.4-1;})};
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const nar=w<900;B.forEach(b=>{b.home.x=nar?b.hx*.45-0.5:b.hx})};
 new ResizeObserver(size).observe(cv);size();
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tick=t=>{requestAnimationFrame(tick);const r=cv.getBoundingClientRect();if(r.right<0||r.left>innerWidth)return;t*=.001;
