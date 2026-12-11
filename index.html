@@ -665,7 +665,7 @@ const hand=(g,w,h,kind)=>{const s=Math.min(w,h)/260,cx=w/2,cy=h/2+20*s;g.save();
  g.restore()};
 const fit=c=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;if(c.width!==Math.round(r.width*d)||c.height!==Math.round(r.height*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,r.width,r.height]};
 const draw=(c,mode,t)=>{const[g,w,h]=fit(c);g.clearRect(0,0,w,h);const R=Math.min(w,h)*.36,cx=w/2,cy=h/2;g.lineCap='round';
- if(drill===0){hand(g,w,h,mode==='比讚'?'thumb':'one');return}
+ if(drill===0){const th=mode==='比讚',f=Math.min(w,h)*.62;g.fillStyle=c===cL?'#24b7bc':'#ec6d56';g.textAlign='center';g.textBaseline='middle';g.font='900 '+f+'px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(th?'讚':'1',cx,cy);return}
  if(drill===1){const p=(Math.sin(t*2.4)+1)/2,vert=mode==='畫直線';g.strokeStyle='#ffffff22';g.lineWidth=14;g.beginPath();if(vert){g.moveTo(cx,cy-R);g.lineTo(cx,cy+R)}else{g.moveTo(cx-R,cy);g.lineTo(cx+R,cy)}g.stroke();
   const x=vert?cx:cx-R+2*R*p,y=vert?cy-R+2*R*p:cy;g.strokeStyle=c===cL?'#24b7bc':'#ec6d56';g.beginPath();if(vert){g.moveTo(cx,cy-R);g.lineTo(x,y)}else{g.moveTo(cx-R,cy);g.lineTo(x,y)}g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x,y,16,0,7);g.fill();return}
  const fwd=mode==='往前畫圓',a=(fwd?1:-1)*t*2.6-Math.PI/2;g.strokeStyle='#ffffff22';g.lineWidth=14;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
